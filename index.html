@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Finanzas en Familia | Tu Ahorro e Interés Compuesto Inteligente</title>
+    <meta name="description" content="Toma el control del dinero en casa. Calcula tu interés compuesto, diseña tu presupuesto con la regla 50/30/20, asume el reto de ahorro de las 52 semanas y crea metas personalizadas en familia.">
+    <meta name="keywords" content="ahorro, interes compuesto, finanzas familiares, calculadora de ahorro, presupuesto 50 30 20, reto 52 semanas, educacion financiera familiar">
+    <meta name="author" content="Finanzas en Familia">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Finanzas en Familia | Ahorro Inteligente Familiar">
+    <meta property="og:description" content="Simula tu riqueza y diseña un presupuesto inteligente familiar con nuestras herramientas interactivas de ahorro.">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="styles.css?v=2">
+    
+    <!-- Generador de PDFs jsPDF (descarga directa sin popups) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+ 
+    <!-- CABECERA Y NAVEGACIÓN -->
+    <header>
+        <div class="container navbar">
+            <a href="#" class="logo" id="navLogo">
+                <img src="imagen.jpeg" alt="Finanzas en Familia" style="height: 40px; width: auto; border-radius: 6px; object-fit: contain;">
+                <span>Finanzas en Familia</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#herramientas" class="nav-link">Calculadoras</a></li>
+                <li><a href="#salud-financiera" class="nav-link">Salud Financiera</a></li>
+                <li><a href="#metas" class="nav-link">Metas</a></li>
+                <li><a href="#consejos" class="nav-link">Consejos</a></li>
+                <li><a href="#" class="nav-link" id="btnOpenAdmin" style="color: var(--color-accent);">Panel Admin</a></li>
+            </ul>
+            <div class="nav-right-container" style="display: flex; align-items: center; gap: 1rem;">
+                <button class="theme-toggle-btn" id="themeToggleBtn" title="Cambiar Tema" aria-label="Cambiar Tema">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+                <div class="nav-actions" id="navActions">
+                    <button class="btn-login" id="btnOpenLogin">Iniciar Sesión</button>
+                    <button class="btn-register" id="btnOpenRegister">Registrarse</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-tag">Tu Laboratorio Financiero Personal</div>
+            <h1>Juntos aprendemos, ahorramos<br>y construimos un <span class="text-gradient">mejor futuro</span></h1>
+            <div class="hero-corporate-grid">
+                <!-- Tarjeta: Misión -->
+                <div class="corporate-card mission">
+                    <div class="corp-icon-wrap">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="6"></circle>
+                            <circle cx="12" cy="12" r="2"></circle>
+                        </svg>
+                    </div>
+                    <h3 class="text-gradient-cyan">Misión</h3>
+                    <p>Ofrecer educación financiera accesible y práctica a las familias mediante recursos digitales, orientación y herramientas que faciliten la gestión de sus finanzas personales, impulsando el ahorro, la toma de decisiones responsables y el cumplimiento de objetivos financieros para mejorar su calidad de vida.</p>
+                </div>
+
+                <!-- Tarjeta: Visión -->
+                <div class="corporate-card vision">
+                    <div class="corp-icon-wrap">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h3 class="text-gradient">Visión</h3>
+                    <p>Ser una plataforma digital líder en educación financiera familiar, comprometida con fortalecer los conocimientos y hábitos financieros de las personas, brindando herramientas que les permitan administrar adecuadamente sus ingresos y gastos, fomentar el ahorro y alcanzar sus metas financieras. Aspiramos a contribuir al bienestar económico de las familias, promoviendo una cultura de planificación, responsabilidad y crecimiento sostenible.</p>
+                </div>
+
+                <!-- Tarjeta: Valores -->
+                <div class="corporate-card values">
+                    <div class="corp-icon-wrap">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+                    <h3 style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Valores</h3>
+                    <ul class="values-list">
+                        <li><strong>Responsabilidad:</strong> Manejo consciente del dinero.</li>
+                        <li><strong>Compromiso:</strong> Acompañamos a las familias en sus metas.</li>
+                        <li><strong>Educación:</strong> Aprendizaje continuo sobre finanzas.</li>
+                        <li><strong>Transparencia:</strong> Información clara y confiable.</li>
+                        <li><strong>Disciplina:</strong> Hábitos financieros saludables y sostenibles.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE HERRAMIENTAS INTERACTIVAS -->
+    <section class="dashboard-section" id="herramientas">
+        <div class="container">
+            <div class="section-header">
+                <h2>Herramientas de Ahorro</h2>
+                <p>Navega a través de nuestros simuladores dinámicos para planificar tus finanzas y ver tu dinero crecer.</p>
+            </div>
+
+            <!-- Navegación por pestañas (Tabs) -->
+            <div class="tabs-container">
+
+                <button class="tab-btn active" data-tab="reto" id="tabReto">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    Reto 52 Semanas
+                </button>
+            </div>
+
+            <!-- CONTENIDO DE TABS -->
+            <div class="tab-contents">
+                
+
+                <!-- Tab 3: Reto de Ahorro 52 Semanas -->
+                <div class="tab-content active" id="content-reto">
+                    <div class="glass-card">
+                        <div class="challenge-header-stats">
+                            <div>
+                                <h3 class="text-gradient">Reto de Ahorro: 52 Semanas</h3>
+                                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.4rem; max-width: 650px;">
+                                    Ahorra de forma incremental: $1 en la primera semana, $2 en la segunda... ¡y acumula una gran suma para fin de año! Puedes personalizar el multiplicador.
+                                </p>
+                            </div>
+                            
+                            <div class="challenge-stats">
+                                <div class="challenge-stat">
+                                    <span class="challenge-stat-val" id="challenge-saved">$0</span>
+                                    <span class="challenge-stat-lbl">Ahorrado</span>
+                                </div>
+                                <div class="challenge-stat">
+                                    <span class="challenge-stat-val text-gradient-cyan" id="challenge-remaining">$1,378</span>
+                                    <span class="challenge-stat-lbl">Restante</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress -->
+                        <div class="challenge-progress-bar-wrap">
+                            <div class="progress-header">
+                                <span style="color: var(--text-secondary);">Progreso General</span>
+                                <span id="challenge-pct-val" style="color: var(--color-primary)">0%</span>
+                            </div>
+                            <div class="goal-progress-bar-outer">
+                                <div class="goal-progress-bar-inner" id="challenge-progress-bar"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Controles de Multiplicador -->
+                        <div class="input-group" style="margin-bottom: 2rem; max-width: 300px;">
+                            <label for="select-multiplier" class="input-label">Multiplicador Base Semanal</label>
+                            <div class="input-field-wrap">
+                                <span class="input-field-icon">$</span>
+                                <select class="input-text-custom" id="select-multiplier" style="padding-left: 2.2rem; cursor: pointer;">
+                                    <option value="1" selected>$1 base (Total: $1,378)</option>
+                                    <option value="2">$2 base (Total: $2,756)</option>
+                                    <option value="5">$5 base (Total: $6,890)</option>
+                                    <option value="10">$10 base (Total: $13,780)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Grid Scroller -->
+                        <div class="challenge-grid-scroller">
+                            <div class="weeks-grid" id="weeks-grid-container">
+                                <!-- Generado por JS dinámicamente -->
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: right; margin-top: 1rem;">
+                            <button class="btn-goal-action" id="btn-reset-challenge">Reiniciar Reto</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE EVALUACIÓN DE SALUD FINANCIERA (NUEVA) -->
+    <section class="health-section" id="salud-financiera" style="padding: 6rem 0; background: var(--bg-surface);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Salud Financiera Familiar</h2>
+                <p>Responde 6 preguntas sencillas sobre tus hábitos de dinero y descubre tu nivel de salud financiera con recomendaciones inmediatas y un reporte exportable.</p>
+            </div>
+            
+            <div class="glass-card health-card" style="max-width: 800px; margin: 0 auto; padding: 2.5rem; position: relative;">
+                <!-- Quiz Intro View -->
+                <div id="quiz-intro-view" class="quiz-view active" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1.5rem;">🏥📊</div>
+                    <h3 class="text-gradient" style="margin-bottom: 1rem; font-size: 1.8rem; font-family: var(--font-heading);">¿Qué tan saludables son tus finanzas en casa?</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; font-size: 0.95rem;">
+                        Un diagnóstico rápido te ayudará a identificar fugas de dinero, evaluar tu nivel de endeudamiento y recibir consejos personalizados para mejorar tus hábitos financieros.
+                    </p>
+                    <button class="btn-cta" id="btnStartQuiz" style="padding: 0.9rem 2.5rem; font-size: 1.05rem;">Iniciar Diagnóstico</button>
+                </div>
+
+                <!-- Quiz Questions View -->
+                <div id="quiz-questions-view" class="quiz-view" style="display: none;">
+                    <!-- Progress bar -->
+                    <div class="quiz-progress-wrap" style="margin-bottom: 2rem;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 600;">
+                            <span id="quiz-question-counter">Pregunta 1 de 6</span>
+                            <span id="quiz-progress-pct" style="color: var(--color-primary);">0%</span>
+                        </div>
+                        <div class="goal-progress-bar-outer" style="height: 6px;">
+                            <div class="goal-progress-bar-inner" id="quiz-progress-bar" style="width: 16.6%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Question container -->
+                    <div id="quiz-question-container">
+                        <h3 id="quiz-question-title" style="font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--text-primary); font-family: var(--font-heading); font-weight: 700; line-height: 1.4;">Cargando pregunta...</h3>
+                        <div class="quiz-options-list" id="quiz-options-container" style="display: flex; flex-direction: column; gap: 1rem;">
+                            <!-- Options generated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Results View -->
+                <div id="quiz-results-view" class="quiz-view" style="display: none;">
+                    <div class="results-grid" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem; align-items: center;">
+                        <!-- Left: Circular Gauge Score -->
+                        <div style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                            <div class="gauge-container" style="position: relative; width: 180px; height: 180px;">
+                                <svg width="100%" height="100%" viewBox="0 0 100 100" style="transform: rotate(-90deg);">
+                                    <circle cx="50" cy="50" r="40" fill="transparent" stroke="rgba(0,0,0,0.05)" stroke-width="8" id="quiz-gauge-bg" />
+                                    <circle cx="50" cy="50" r="40" fill="transparent" stroke="url(#gaugeGradient)" stroke-width="8" stroke-dasharray="251.2" stroke-dashoffset="251.2" id="quiz-gauge-fill" style="transition: stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1);" />
+                                    <defs>
+                                        <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#ef4444" />
+                                            <stop offset="50%" stop-color="#f59e0b" />
+                                            <stop offset="100%" stop-color="#10b981" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                                    <span id="quiz-score-val" style="font-size: 2.8rem; font-weight: 800; font-family: var(--font-heading); line-height: 1; color: var(--text-primary);">0</span>
+                                    <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.05em; margin-top: 0.1rem;">Puntos</span>
+                                </div>
+                            </div>
+                            <h4 id="quiz-rank-title" style="margin-top: 1.5rem; font-size: 1.25rem; font-family: var(--font-heading); font-weight: 800;" class="text-gradient">Calculando...</h4>
+                        </div>
+
+                        <!-- Right: Recommendations and Actions -->
+                        <div>
+                            <h4 style="margin-bottom: 0.8rem; font-size: 1.1rem; color: var(--text-primary); font-family: var(--font-heading); font-weight: 700;">Tu Diagnóstico Personalizado:</h4>
+                            <p id="quiz-recommendation-text" style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.5rem;">
+                                Cargando tu diagnóstico financiero personalizado...
+                            </p>
+                            
+                            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                <button class="btn-cta" id="btnDownloadQuizPDF" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.4rem; font-size: 0.9rem;">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                    Descargar Reporte PDF
+                                </button>
+                                <button class="btn-login" id="btnRestartQuiz" style="border: 1px solid var(--border-glass); padding: 0.7rem 1.4rem; font-size: 0.9rem; color: var(--text-secondary);">Repetir Test</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE METAS DE AHORRO -->
+    <section class="goals-section" id="metas">
+        <div class="container">
+            <div class="section-header">
+                <h2>Mis Metas de Ahorro</h2>
+                <p>Establece tus objetivos financieros personales, sigue tu progreso y calcula tu plan de ahorro mensual personalizado.</p>
+            </div>
+
+            <div class="goals-grid">
+                
+                <!-- Formulario Metas -->
+                <div class="glass-card">
+                    <h3 class="text-gradient" style="margin-bottom: 1.5rem;">Crear Nueva Meta</h3>
+                    <form class="goal-form" id="form-nueva-meta" onsubmit="return false;">
+                        <div class="input-group">
+                            <label for="meta-nombre" class="input-label">Nombre de la Meta</label>
+                            <input type="text" class="input-text-custom" id="meta-nombre" placeholder="Ej. Fondo de Emergencia, Laptop..." required style="padding-left: 1rem;">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="meta-categoria" class="input-label">Categoría</label>
+                            <select class="input-text-custom" id="meta-categoria" style="padding-left: 1rem; cursor: pointer;">
+                                <option value="Tecnología">💻 Tecnología</option>
+                                <option value="Viajes">✈️ Viajes</option>
+                                <option value="Hogar">🏠 Hogar / Vivienda</option>
+                                <option value="Inversión">📈 Inversión / Futuro</option>
+                                <option value="Otros">🎯 Otros</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="meta-objetivo" class="input-label">Monto Objetivo</label>
+                            <div class="input-field-wrap">
+                                <span class="input-field-icon">$</span>
+                                <input type="number" class="input-text-custom" id="meta-objetivo" min="1" placeholder="Ej. 1500" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="meta-actual" class="input-label">Ahorro Inicial</label>
+                            <div class="input-field-wrap">
+                                <span class="input-field-icon">$</span>
+                                <input type="number" class="input-text-custom" id="meta-actual" min="0" value="0">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="meta-plazo" class="input-label">Plazo Estimado (Meses)</label>
+                            <div class="input-field-wrap">
+                                <span class="input-field-icon">📅</span>
+                                <input type="number" class="input-text-custom" id="meta-plazo" min="1" max="120" placeholder="Ej. 12" required style="padding-left: 2.2rem;">
+                            </div>
+                        </div>
+
+                        <button class="btn-primary-block" id="btn-crear-meta" type="submit">Agregar Objetivo</button>
+                    </form>
+                </div>
+
+                <!-- Display de Metas -->
+                <div class="goals-display" id="goals-list-container">
+                    <!-- Se llenará dinámicamente con JS -->
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CONSEJOS INTELIGENTES -->
+    <section class="tips-section" id="consejos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Consejos para Ahorrar Dinero</h2>
+                <p>Pequeños cambios cotidianos pueden generar grandes resultados en tus cuentas a largo plazo. Explora estrategias inteligentes.</p>
+            </div>
+
+            <!-- Filtros de Consejos -->
+            <div class="tips-filters">
+                <button class="filter-btn active" data-filter="todos">Todos</button>
+                <button class="filter-btn" data-filter="hogar">Hogar y Energía</button>
+                <button class="filter-btn" data-filter="compras">Compras Inteligentes</button>
+                <button class="filter-btn" data-filter="finanzas">Estrategias Financieras</button>
+                <button class="filter-btn" data-filter="guardados">★ Guardados</button>
+            </div>
+
+            <!-- Grid de Consejos -->
+            <div class="tips-grid" id="tips-container">
+                <!-- Se poblará dinámicamente mediante JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE PERFIL DE USUARIO / DASHBOARD CENTRAL -->
+    <section class="profile-section" id="perfil-section" style="display: none; padding: 6rem 0; border-top: 1px solid var(--border-glass); background: var(--bg-surface);">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 3rem;">
+                <h2 class="text-gradient">Mi Panel Financiero</h2>
+                <p>Gestiona tu cuenta de ahorros, calcula proyecciones con el simulador pro y sigue tus metas familiares en un solo lugar.</p>
+            </div>
+
+            <!-- Navegación de Pestañas del Perfil -->
+            <div class="profile-tabs-container" style="display: flex; justify-content: center; margin-bottom: 2.5rem;">
+                <div class="tabs-container" style="margin: 0;">
+                    <button class="profile-tab-btn active" data-profile-tab="wallet" id="tabProfileWallet" style="background: transparent; border: none; color: var(--text-secondary); font-family: var(--font-heading); font-weight: 600; font-size: 0.95rem; padding: 0.8rem 1.8rem; border-radius: 50px; cursor: pointer; transition: var(--transition-smooth); display: flex; align-items: center; gap: 0.5rem;">
+                        💳 Mi Tarjeta y Ahorros
+                    </button>
+                    <button class="profile-tab-btn" data-profile-tab="simulator" id="tabProfileSimulator" style="background: transparent; border: none; color: var(--text-secondary); font-family: var(--font-heading); font-weight: 600; font-size: 0.95rem; padding: 0.8rem 1.8rem; border-radius: 50px; cursor: pointer; transition: var(--transition-smooth); display: flex; align-items: center; gap: 0.5rem;">
+                        📈 Simulador de Ahorro Pro
+                    </button>
+                    <button class="profile-tab-btn" data-profile-tab="goals" id="tabProfileGoals" style="background: transparent; border: none; color: var(--text-secondary); font-family: var(--font-heading); font-weight: 600; font-size: 0.95rem; padding: 0.8rem 1.8rem; border-radius: 50px; cursor: pointer; transition: var(--transition-smooth); display: flex; align-items: center; gap: 0.5rem;">
+                        🎯 Mis Metas
+                    </button>
+                    <button class="profile-tab-btn" data-profile-tab="presupuesto" id="tabProfilePresupuesto" style="background: transparent; border: none; color: var(--text-secondary); font-family: var(--font-heading); font-weight: 600; font-size: 0.95rem; padding: 0.8rem 1.8rem; border-radius: 50px; cursor: pointer; transition: var(--transition-smooth); display: flex; align-items: center; gap: 0.5rem;">
+                        📊 Planificador 50/30/20
+                    </button>
+                </div>
+            </div>
+
+            <!-- CONTENIDO DE PESTAÑAS DEL PERFIL -->
+            <div class="profile-tab-contents">
+                
+                <!-- Subtab 1: Tarjeta y Cuenta de Ahorro -->
+                <div class="profile-tab-content active" id="profile-content-wallet">
+                    <div class="glass-card profile-wallet-grid">
+                        
+                        <!-- Columna Izquierda: Tarjeta Digital y Acciones -->
+                        <div class="profile-wallet-left">
+                            <h3 class="text-gradient" style="margin-bottom: 0.5rem;">Mi Cuenta de Ahorro</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                                Consulta tu saldo, realiza depósitos mediante tarjeta o retiros inmediatos.
+                            </p>
+                            
+                            <!-- TARJETA DIGITAL PREMIUM -->
+                            <div class="bank-card" style="position: relative; overflow: hidden; background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); border-radius: 20px; padding: 1.8rem; min-height: 200px; color: #ffffff; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 15px 35px rgba(59, 130, 246, 0.25); border: 1px solid rgba(255,255,255,0.2); margin-bottom: 2rem;">
+                                <div style="position: absolute; top: -50px; right: -50px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 70%); pointer-events: none;"></div>
+                                
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; z-index: 1;">
+                                    <div style="display: flex; flex-direction: column;">
+                                        <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.8); font-weight: 700;">Saldo Disponible</span>
+                                        <span id="profile-wallet-balance-val" style="font-size: 2.6rem; font-weight: 800; font-family: var(--font-heading); color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.15); margin-top: 0.2rem;">$0</span>
+                                    </div>
+                                    <!-- Chip Dorado -->
+                                    <div style="width: 44px; height: 32px; background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); border-radius: 6px; box-shadow: inset 0 1px 3px rgba(255,255,255,0.5); position: relative;">
+                                        <div style="position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: rgba(0,0,0,0.15);"></div>
+                                        <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(0,0,0,0.15);"></div>
+                                    </div>
+                                </div>
+                                
+                                <div style="display: flex; justify-content: space-between; align-items: flex-end; z-index: 1; margin-top: 2rem;">
+                                    <div>
+                                        <span style="font-size: 0.7rem; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); font-weight: 600; display: block; margin-bottom: 0.1rem;">Titular de la Cuenta</span>
+                                        <span id="profile-wallet-username-val" style="font-size: 1.1rem; font-weight: 700; color: #ffffff; font-family: var(--font-heading); letter-spacing: 0.02em;">Nombre del Usuario</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <img src="imagen.jpeg" alt="Logo" style="height: 28px; width: auto; border-radius: 4px; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));">
+                                        <span style="font-family: var(--font-heading); font-weight: 700; font-size: 1.2rem; color: #ffffff; opacity: 0.9;">FamiliaPay</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Acciones de Fondos -->
+                            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                                <button class="btn-cta" id="btnProfileDepositTab" style="flex: 1; text-align: center; font-size: 0.85rem; padding: 0.75rem;">
+                                    📥 Ingresar Dinero
+                                </button>
+                                <button class="btn-cta" id="btnProfileWithdrawTab" style="flex: 1; text-align: center; font-size: 0.85rem; padding: 0.75rem; background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);">
+                                    💸 Retirar Dinero
+                                </button>
+                            </div>
+
+                            <!-- Formulario Ingresar Dinero -->
+                            <form id="form-profile-deposit" style="display: none; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border-glass); padding: 1.2rem; border-radius: 16px;">
+                                <h4 style="font-family: var(--font-heading); font-size: 1rem; color: var(--color-primary);">Ingresar Fondos a la Cuenta</h4>
+                                <div class="input-group">
+                                    <label for="profile-deposit-amount" class="input-label">Monto a Depositar</label>
+                                    <div class="input-field-wrap">
+                                        <span class="input-field-icon">$</span>
+                                        <input type="number" class="input-text-custom" id="profile-deposit-amount" min="1" placeholder="Ej. 2000" required>
+                                    </div>
+                                </div>
+                                <button class="btn-primary-block" type="submit" style="margin-top: 0.5rem; background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);">Confirmar Depósito</button>
+                            </form>
+
+                            <!-- Formulario Retirar Dinero -->
+                            <form id="form-profile-withdraw" style="display: none; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border-glass); padding: 1.2rem; border-radius: 16px;">
+                                <h4 style="font-family: var(--font-heading); font-size: 1rem; color: #EF4444;">Retirar Fondos de la Cuenta</h4>
+                                <div class="input-group">
+                                    <label for="profile-withdraw-amount" class="input-label">Monto a Retirar</label>
+                                    <div class="input-field-wrap">
+                                        <span class="input-field-icon">$</span>
+                                        <input type="number" class="input-text-custom" id="profile-withdraw-amount" min="1" placeholder="Ej. 1000" required>
+                                    </div>
+                                </div>
+                                <button class="btn-primary-block" type="submit" style="margin-top: 0.5rem; background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%); color: #ffffff;">Confirmar Retiro</button>
+                            </form>
+                        </div>
+
+                        <!-- Columna Derecha: Movimientos de la Cuenta -->
+                        <div class="profile-wallet-right">
+                            <h3 style="margin-bottom: 1rem; font-family: var(--font-heading); font-size: 1.2rem;">Historial de Movimientos</h3>
+                            <div class="wallet-tx-wrap" style="max-height: 380px; overflow-y: auto; border: 1px solid var(--border-glass); border-radius: 16px; background: rgba(0,0,0,0.2); padding: 0.8rem;">
+                                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+                                    <thead>
+                                        <tr style="border-bottom: 1px solid var(--border-glass); color: var(--text-secondary);">
+                                            <th style="padding: 0.6rem 0.8rem;">Concepto</th>
+                                            <th style="padding: 0.6rem 0.8rem;">Fecha</th>
+                                            <th style="padding: 0.6rem 0.8rem; text-align: right;">Monto</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="profile-wallet-tx-body">
+                                        <!-- Cargado con JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Subtab 2: Simulador de Ahorro Pro (Ampliado) -->
+                <div class="profile-tab-content" id="profile-content-simulator">
+                    <div class="glass-card profile-calc-grid">
+                        
+                        <!-- Inputs -->
+                        <div class="inputs-pane">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+                                <div>
+                                    <h3 class="text-gradient">Simulador de Ahorro Pro</h3>
+                                    <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Prevé el crecimiento de tu patrimonio con tu cuenta FamiliaPay en tiempo real.</p>
+                                </div>
+                                
+                                <!-- Interruptor de Sincronización Integrado -->
+                                <div class="sync-wallet-card" id="profile-sync-wallet-container" style="margin: 0; padding: 0.5rem 0.9rem;">
+                                    <div class="sync-wallet-content" style="gap: 0.6rem;">
+                                        <div class="sync-status-icon" style="width: 24px; height: 24px;">
+                                            <span class="pulse-dot" style="width: 5px; height: 5px;"></span>
+                                            <span class="icon" style="font-size: 0.8rem;">💳</span>
+                                        </div>
+                                        <div class="sync-info">
+                                            <span class="sync-title" style="font-size: 0.72rem; line-height: 1;">Sincronizado</span>
+                                        </div>
+                                        <label class="switch-custom" style="width: 38px; height: 20px;">
+                                            <input type="checkbox" id="profile-sync-wallet-toggle" checked>
+                                            <span class="switch-slider" style="border-radius: 20px;"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <hr style="border: 0; height: 1px; background: var(--border-glass); margin: 0.8rem 0;">
+                            
+                            <div class="profile-sliders-grid">
+                                <div class="input-group">
+                                    <div class="input-label-row">
+                                        <span class="input-label">Ingresos Mensuales</span>
+                                        <span class="input-value" id="profile-val-inicial">$3,000</span>
+                                    </div>
+                                    <input type="range" class="slider-custom" id="profile-slide-inicial" min="0" max="40000" step="200" value="3000">
+                                </div>
+                                
+                                <div class="input-group">
+                                    <div class="input-label-row">
+                                        <span class="input-label">Gastos Mensuales</span>
+                                        <span class="input-value" id="profile-val-mensual">$1,800</span>
+                                    </div>
+                                    <input type="range" class="slider-custom" id="profile-slide-mensual" min="0" max="30000" step="200" value="1800">
+                                </div>
+                                
+                                <div class="input-group">
+                                    <div class="input-label-row">
+                                        <span class="input-label">Dinero Ahorrado Actual</span>
+                                        <span class="input-value" id="profile-val-tiempo">$5,000</span>
+                                    </div>
+                                    <input type="range" class="slider-custom" id="profile-slide-tiempo" min="0" max="250000" step="1000" value="5000">
+                                </div>
+                                
+                                <div class="input-group">
+                                    <div class="input-label-row">
+                                        <span class="input-label">Plazo de Proyección</span>
+                                        <span class="input-value" id="profile-val-tasa">5 Años</span>
+                                    </div>
+                                    <input type="range" class="slider-custom" id="profile-slide-tasa" min="1" max="30" step="1" value="5">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Resultados Ampliados y Gráfico de 350px -->
+                        <div class="results-pane">
+                            <div class="results-summary-row" style="padding: 1.2rem; margin-bottom: 1rem;">
+                                <div class="summary-block">
+                                    <div class="value" id="profile-res-invertido" style="font-size: 1.4rem;">$19,000</div>
+                                    <div class="label" style="font-size: 0.7rem;">Tu Ahorro Neto</div>
+                                </div>
+                                <div class="summary-block">
+                                    <div class="value text-gradient-cyan" id="profile-res-intereses" style="font-size: 1.4rem;">$8,453</div>
+                                    <div class="label" style="font-size: 0.7rem;">Intereses Generados</div>
+                                </div>
+                                <div class="summary-block highlight">
+                                    <div class="value" id="profile-res-total" style="font-size: 1.5rem; color: var(--color-primary); font-weight: 800;">$27,453</div>
+                                    <div class="label" style="font-size: 0.7rem;">Monto Acumulado</div>
+                                </div>
+                            </div>
+
+                            <!-- Gráfico de tamaño extendido -->
+                            <div class="chart-container" style="height: 330px; padding: 1rem; background: rgba(0,0,0,0.3); border-radius: 16px; border: 1px solid var(--border-glass);">
+                                <svg class="chart-svg" id="profile-svg-chart" viewBox="0 0 500 220" preserveAspectRatio="none">
+                                    <defs>
+                                        <linearGradient id="profileAreaGradient" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#10B981" stop-opacity="0.45"></stop>
+                                            <stop offset="100%" stop-color="#10B981" stop-opacity="0.0"></stop>
+                                        </linearGradient>
+                                    </defs>
+                                    <g id="profile-chart-grid"></g>
+                                    <path class="area-total" id="profile-chart-area" d="" style="fill: url(#profileAreaGradient); opacity: 0.18;"></path>
+                                    <path class="line-invested" id="profile-chart-line-invested" d="" style="stroke: var(--text-muted); stroke-width: 3; fill: none;"></path>
+                                    <path class="line-total" id="profile-chart-line-total" d="" style="stroke: var(--color-primary); stroke-width: 4; fill: none; filter: drop-shadow(0px 0px 8px rgba(16,185,129,0.45));"></path>
+                                </svg>
+                            </div>
+                            
+                            <div class="chart-legend" style="margin-top: 0.5rem;">
+                                <div class="legend-item">
+                                    <div class="legend-color invested"></div>
+                                    <span>Tus Depósitos Realizados</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color total"></div>
+                                    <span>Total Proyectado (Interés Compuesto)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Subtab 3: Mis Metas de Ahorro (Panel de Control) -->
+                <div class="profile-tab-content" id="profile-content-goals">
+                    <div class="glass-card" style="padding: 2rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                            <div>
+                                <h3 class="text-gradient" style="font-size: 1.4rem;">Mis Metas en Familia</h3>
+                                <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.25rem;">Monitorea tus metas activas y agrega nuevos objetivos de ahorro familiar.</p>
+                            </div>
+                            <a href="#metas" class="btn-cta" style="font-size: 0.85rem; padding: 0.6rem 1.2rem;">Administrar Metas</a>
+                        </div>
+                        
+                        <!-- Lista de metas en el perfil -->
+                        <div class="goals-display" id="profile-goals-list" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; display: grid;">
+                            <!-- Cargadas dinámicamente con JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subtab 4: Planificador de Presupuesto 50/30/20 -->
+                <div class="profile-tab-content" id="profile-content-presupuesto">
+                    <div class="glass-card budget-grid">
+                        
+                        <!-- Inputs -->
+                        <div class="inputs-pane">
+                            <h3 class="text-gradient">Planificador 50/30/20 Sincronizado</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+                                Este planificador utiliza el <strong>saldo disponible de tu tarjeta</strong> para dividirlo bajo la regla 50/30/20.
+                            </p>
+                            
+                            <div class="input-group">
+                                <label for="input-ingreso-mensual" class="input-label">Saldo Disponible para Dividir</label>
+                                <div class="input-field-wrap">
+                                    <span class="input-field-icon">$</span>
+                                    <input type="number" class="input-text-custom" id="input-ingreso-mensual" min="0" placeholder="Ej. 2500" value="0" readonly style="opacity: 0.8; cursor: not-allowed;">
+                                </div>
+                            </div>
+                            
+                            <div class="input-group" style="margin-top: 1.2rem;">
+                                <button class="btn-cta" id="btnDownloadBudgetPDF" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; font-size: 0.85rem; padding: 0.75rem;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                    Descargar Plan de Ahorro PDF
+                                </button>
+                            </div>
+                            
+                            <div class="budget-cards">
+                                <div class="budget-card needs">
+                                    <div class="budget-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                        </svg>
+                                    </div>
+                                    <div class="budget-details">
+                                        <div class="budget-details-title">
+                                            <span>Necesidades (50%)</span>
+                                            <span id="budget-needs-val">$0</span>
+                                        </div>
+                                        <div class="budget-details-desc">Vivienda, alimentación, servicios básicos, seguros y transporte indispensable.</div>
+                                    </div>
+                                </div>
+
+                                <div class="budget-card wants">
+                                    <div class="budget-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="budget-details">
+                                        <div class="budget-details-title">
+                                            <span>Deseos (30%)</span>
+                                            <span id="budget-wants-val">$0</span>
+                                        </div>
+                                        <div class="budget-details-desc">Cenas fuera, suscripciones de streaming, ocio, viajes y compras personales.</div>
+                                    </div>
+                                </div>
+
+                                <div class="budget-card savings">
+                                    <div class="budget-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="budget-details">
+                                        <div class="budget-details-title">
+                                            <span>Ahorro e Inversión (20%)</span>
+                                            <span id="budget-savings-val">$0</span>
+                                        </div>
+                                        <div class="budget-details-desc">Fondo de emergencia, aportaciones de jubilación, pago de deudas y cuentas de inversión.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lado Visual (Barras Proporcionales) -->
+                        <div class="budget-graph-container">
+                            <h4 style="font-family: var(--font-heading); font-size: 1.2rem; text-align: center;" class="text-gradient">Distribución Visual de tu Presupuesto</h4>
+                            
+                            <div class="bar-visual-row">
+                                <div class="bar-labels">
+                                    <span>Necesidades</span>
+                                    <span id="bar-needs-percent">50%</span>
+                                </div>
+                                <div class="bar-outer">
+                                    <div class="bar-inner needs" id="bar-needs"></div>
+                                </div>
+                            </div>
+
+                            <div class="bar-visual-row">
+                                <div class="bar-labels">
+                                    <span>Deseos</span>
+                                    <span id="bar-wants-percent">30%</span>
+                                </div>
+                                <div class="bar-outer">
+                                    <div class="bar-inner wants" id="bar-wants"></div>
+                                </div>
+                            </div>
+
+                            <div class="bar-visual-row">
+                                <div class="bar-labels">
+                                    <span>Ahorro</span>
+                                    <span id="bar-savings-percent">20%</span>
+                                </div>
+                                <div class="bar-outer">
+                                    <div class="bar-inner savings" id="bar-savings"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="logo">
+                    <img src="imagen.jpeg" alt="Finanzas en Familia" style="height: 40px; width: auto; border-radius: 6px; object-fit: contain;">
+                    <span>Finanzas en Familia</span>
+                </a>
+                <p style="color: var(--text-muted); max-width: 500px; font-size: 0.9rem;">
+                    Educa tus hábitos financieros hoy para cosechar tranquilidad y libertad financiera mañana.
+                </p>
+                <ul class="footer-links">
+                    <li><a href="#herramientas" class="footer-link">Simuladores</a></li>
+                    <li><a href="#metas" class="footer-link">Metas de Ahorro</a></li>
+                    <li><a href="#consejos" class="footer-link">Consejos Prácticos</a></li>
+                </ul>
+            </div>
+            <div class="footer-copy" style="display: flex; flex-direction: column; gap: 0.5rem; align-items: center; text-transform: uppercase;">
+                <span style="font-size: 0.75rem; color: var(--text-muted);">&copy; 2026 FINANZAS EN FAMILIA</span>
+                <span style="font-size: 0.8rem; color: var(--color-primary); font-weight: 700; letter-spacing: 0.05em; text-shadow: 0 0 10px rgba(16, 185, 129, 0.25);">
+                    CREADO Y DESARROLLADO POR: DANIELA CARRANZA, KERELIN AMAYA, SHILEY CARBAJAL, KELLY GERRERO
+                </span>
+                <span style="font-size: 0.8rem; color: var(--color-accent); font-weight: 700; letter-spacing: 0.05em; text-shadow: 0 0 10px rgba(245, 158, 11, 0.25);">
+                    DESARROLLADOR DE LA PÁGINA: PEDRO CUETO
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE AUTENTICACIÓN (LOGIN / REGISTRO) -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-card glass-card">
+            <button class="modal-close-btn" id="modalCloseBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            
+            <!-- Tabs del Modal -->
+            <div class="modal-tabs">
+                <button class="modal-tab-btn active" id="tabOpenLogin" data-form="login">Iniciar Sesión</button>
+                <button class="modal-tab-btn" id="tabOpenRegister" data-form="register">Registrarse</button>
+            </div>
+            
+            <!-- Formulario de Iniciar Sesión -->
+            <form class="modal-form active" id="form-login" onsubmit="return false;">
+                <h3 class="text-gradient">Bienvenido de nuevo</h3>
+                <p class="modal-subtitle">Ingresa a tu cuenta para guardar tu progreso financiero.</p>
+                
+                <div class="input-group">
+                    <label for="login-email" class="input-label">Correo Electrónico</label>
+                    <div class="input-field-wrap">
+                        <span class="input-field-icon">📧</span>
+                        <input type="email" class="input-text-custom" id="login-email" placeholder="ejemplo@correo.com" required style="padding-left: 2.2rem;">
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="login-password" class="input-label">Contraseña</label>
+                    <div class="input-field-wrap">
+                        <span class="input-field-icon">🔒</span>
+                        <input type="password" class="input-text-custom" id="login-password" placeholder="••••••••" required style="padding-left: 2.2rem;">
+                    </div>
+                </div>
+                
+                <button class="btn-primary-block" type="submit" id="btnSubmitLogin" style="margin-top: 1rem;">Entrar</button>
+            </form>
+            
+            <!-- Formulario de Registrarse -->
+            <form class="modal-form" id="form-register" onsubmit="return false;">
+                <h3 class="text-gradient">Crea tu Cuenta Gratis</h3>
+                <p class="modal-subtitle">Comienza a planificar tu libertad financiera hoy mismo.</p>
+                
+                <div class="input-group">
+                    <label for="register-name" class="input-label">Nombre Completo</label>
+                    <div class="input-field-wrap">
+                        <span class="input-field-icon">👤</span>
+                        <input type="text" class="input-text-custom" id="register-name" placeholder="Tu nombre" required style="padding-left: 2.2rem;">
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="register-email" class="input-label">Correo Electrónico</label>
+                    <div class="input-field-wrap">
+                        <span class="input-field-icon">📧</span>
+                        <input type="email" class="input-text-custom" id="register-email" placeholder="ejemplo@correo.com" required style="padding-left: 2.2rem;">
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="register-password" class="input-label">Contraseña</label>
+                    <div class="input-field-wrap">
+                        <span class="input-field-icon">🔒</span>
+                        <input type="password" class="input-text-custom" id="register-password" placeholder="Mínimo 6 caracteres" required style="padding-left: 2.2rem;">
+                    </div>
+                </div>
+                
+                <button class="btn-primary-block" type="submit" id="btnSubmitRegister" style="margin-top: 1rem;">Registrarse</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- MODAL DEL PANEL ADMINISTRATIVO -->
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal-card glass-card" style="max-width: 600px; width: 90%;">
+            <button class="modal-close-btn" id="adminModalCloseBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            
+            <!-- Vista 1: Formulario de Contraseña de Acceso -->
+            <div id="admin-auth-view" class="admin-view active">
+                <h3 class="text-gradient">Acceso Administrativo</h3>
+                <p class="modal-subtitle">Introduce la contraseña de seguridad para acceder al panel de control.</p>
+                
+                <form id="form-admin-auth" onsubmit="return false;" style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1.2rem;">
+                    <div class="input-group">
+                        <label for="admin-password" class="input-label">Contraseña de Administrador</label>
+                        <div class="input-field-wrap">
+                            <span class="input-field-icon">🔒</span>
+                            <input type="password" class="input-text-custom" id="admin-password" placeholder="Contraseña de acceso" required style="padding-left: 2.2rem;">
+                        </div>
+                    </div>
+                    <button class="btn-primary-block" type="submit" id="btnSubmitAdminAuth" style="margin-top: 0.5rem;">Verificar Acceso</button>
+                </form>
+            </div>
+            
+            <!-- Vista 2: El Panel Administrativo Desbloqueado -->
+            <div id="admin-dashboard-view" class="admin-view">
+                <h3 class="text-gradient">Panel de Control Administrativo</h3>
+                <p class="modal-subtitle">Monitoreo del sistema local y gestión de usuarios registrados.</p>
+                
+                <!-- Estadísticas Rápidas -->
+                <div class="admin-stats-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.5rem 0;">
+                    <div class="stat-card" style="padding: 1rem; background: rgba(255,255,255,0.02); text-align: left;">
+                        <div class="stat-value" id="admin-stat-users" style="font-size: 1.8rem; color: var(--color-primary);">0</div>
+                        <div class="stat-label" style="font-size: 0.75rem;">Usuarios Registrados</div>
+                    </div>
+                    <div class="stat-card" style="padding: 1rem; background: rgba(255,255,255,0.02); text-align: left;">
+                        <div class="stat-value" id="admin-stat-session" style="font-size: 1.8rem; color: var(--color-secondary);">Activa</div>
+                        <div class="stat-label" style="font-size: 0.75rem;">Estado de Sesión</div>
+                    </div>
+                </div>
+                
+                <h4 style="margin-bottom: 0.75rem; font-family: var(--font-heading); font-size: 1.1rem;">Usuarios en el Sistema</h4>
+                <!-- Tabla/Lista de Usuarios con scroll -->
+                <div class="admin-users-list-wrap" style="max-height: 200px; overflow-y: auto; border: 1px solid var(--border-glass); border-radius: 12px; background: rgba(0,0,0,0.2); padding: 0.5rem;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid var(--border-glass); color: var(--text-secondary);">
+                                <th style="padding: 0.5rem 0.8rem;">Nombre</th>
+                                <th style="padding: 0.5rem 0.8rem;">Correo</th>
+                                <th style="padding: 0.5rem 0.8rem; text-align: right;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-table-body">
+                            <!-- Inyectado con JS -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem; justify-content: flex-end;">
+                    <button class="btn-goal-action" id="btnAdminCerrarSesion" style="background: transparent; border: 1px solid var(--border-glass); color: var(--text-secondary);">Cerrar Sesión Admin</button>
+                    <button class="btn-primary-block" id="btnAdminVolver" style="margin-top: 0; width: auto; padding: 0.75rem 1.5rem;">Cerrar Panel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CAJA DE AHORROS / BILLETERA DE USUARIO -->
+    <div class="modal-overlay" id="walletModal">
+        <div class="modal-card glass-card" style="max-width: 550px; width: 90%;">
+            <button class="modal-close-btn" id="walletModalCloseBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            
+            <h3 class="text-gradient">Mi Cuenta de Ahorro</h3>
+            <p class="modal-subtitle">Deposita tus ingresos, haz retiros inmediatos y descarga tus recibos.</p>
+            
+            <!-- TARJETA DIGITAL BANCARIA PREMIUM -->
+            <div class="bank-card" style="position: relative; overflow: hidden; background: linear-gradient(135deg, #059669 0%, #10B981 100%); border-radius: 20px; padding: 1.5rem; min-height: 180px; color: #070a13; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 15px 35px rgba(16, 185, 129, 0.25); border: 1px solid rgba(255,255,255,0.2); margin: 1.5rem 0;">
+                <!-- Fondo nebulosa sutil para la tarjeta -->
+                <div style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%); pointer-events: none;"></div>
+                
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; z-index: 1;">
+                    <div style="display: flex; flex-direction: column;">
+                        <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(7, 10, 19, 0.7); font-weight: 700;">Saldo Disponible</span>
+                        <span id="wallet-balance-val" style="font-size: 2.2rem; font-weight: 800; font-family: var(--font-heading); color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.15); margin-top: 0.2rem;">$0</span>
+                    </div>
+                    <!-- Chip Bancario Dorado -->
+                    <div style="width: 38px; height: 28px; background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); border-radius: 6px; box-shadow: inset 0 1px 3px rgba(255,255,255,0.5); position: relative;">
+                        <!-- Líneas internas del chip -->
+                        <div style="position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: rgba(0,0,0,0.15);"></div>
+                        <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(0,0,0,0.15);"></div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; z-index: 1; margin-top: 2rem;">
+                    <div>
+                        <span style="font-size: 0.65rem; text-transform: uppercase; color: rgba(7, 10, 19, 0.6); font-weight: 600; display: block; margin-bottom: 0.1rem;">Titular de la Cuenta</span>
+                        <span id="wallet-username-val" style="font-size: 0.95rem; font-weight: 700; color: #ffffff; font-family: var(--font-heading); letter-spacing: 0.02em;">Cargando...</span>
+                    </div>
+                    <span style="font-family: var(--font-heading); font-weight: 700; font-size: 1rem; color: #ffffff; opacity: 0.9;">FamiliaPay</span>
+                </div>
+            </div>
+            
+            <!-- ACCIONES DE DEPOSITO Y RETIRO -->
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+                <button class="tab-btn" id="btnWalletTabDeposit" style="justify-content: center; width: 100%; border: 1px solid var(--border-glass);">
+                    📥 Ingresar Dinero
+                </button>
+                <button class="tab-btn" id="btnWalletTabWithdraw" style="justify-content: center; width: 100%; border: 1px solid var(--border-glass);">
+                    💸 Sacar Dinero
+                </button>
+            </div>
+            
+            <!-- FORMULARIO DE DEPÓSITO -->
+            <form id="form-wallet-deposit" class="wallet-action-form" style="display: none; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border-glass); padding: 1.2rem; border-radius: 16px;">
+                <h4 style="font-family: var(--font-heading); font-size: 1rem; color: var(--color-primary);">Ingresar Dinero a la Cuenta</h4>
+                <div class="input-group">
+                    <label for="wallet-deposit-amount" class="input-label">Monto a Depositar</label>
+                    <div class="input-field-wrap">
+                        <span class="input-field-icon">$</span>
+                        <input type="number" class="input-text-custom" id="wallet-deposit-amount" min="1" placeholder="Ej. 1000" required>
+                    </div>
+                </div>
+                <button class="btn-primary-block" type="submit" id="btnConfirmWalletDeposit" style="margin-top: 0.5rem; background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);">Confirmar Depósito</button>
+            </form>
+            
+            <!-- FORMULARIO DE RETIRO -->
+            <form id="form-wallet-withdraw" class="wallet-action-form" style="display: none; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border-glass); padding: 1.2rem; border-radius: 16px;">
+                <h4 style="font-family: var(--font-heading); font-size: 1rem; color: #EF4444;">Retirar Dinero de la Cuenta</h4>
+                <div class="input-group">
+                    <label for="wallet-withdraw-amount" class="input-label">Monto a Retirar</label>
+                    <div class="input-field-wrap">
+                        <span class="input-field-icon">$</span>
+                        <input type="number" class="input-text-custom" id="wallet-withdraw-amount" min="1" placeholder="Ej. 500" required>
+                    </div>
+                </div>
+                <button class="btn-primary-block" type="submit" id="btnConfirmWalletWithdraw" style="margin-top: 0.5rem; background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%); color: #ffffff;">Confirmar Retiro</button>
+            </form>
+            
+            <!-- HISTORIAL DE TRANSACCIONES -->
+            <h4 style="margin-bottom: 0.75rem; font-family: var(--font-heading); font-size: 1rem;">Historial de Movimientos</h4>
+            <div class="wallet-tx-wrap" style="max-height: 160px; overflow-y: auto; border: 1px solid var(--border-glass); border-radius: 12px; background: rgba(0,0,0,0.15); padding: 0.5rem;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.8rem;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid var(--border-glass); color: var(--text-secondary);">
+                            <th style="padding: 0.4rem 0.6rem;">Concepto</th>
+                            <th style="padding: 0.4rem 0.6rem;">Fecha</th>
+                            <th style="padding: 0.4rem 0.6rem; text-align: right;">Monto</th>
+                        </tr>
+                    </thead>
+                    <tbody id="wallet-tx-table-body">
+                        <!-- Inyectado con JS -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="display: flex; margin-top: 1.5rem; justify-content: flex-end;">
+                <button class="btn-primary-block" id="btnWalletVolver" style="margin-top: 0; width: auto; padding: 0.75rem 1.5rem;">Cerrar Cuenta</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE VISTA PREVIA DEL RECIBO (PDF) -->
+    <div class="modal-overlay" id="receiptModal">
+        <div class="modal-card glass-card" style="max-width: 400px; width: 92%; padding: 1.25rem;">
+            <button class="modal-close-btn" id="receiptModalCloseBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            
+            <h3 class="text-gradient" style="margin-bottom: 0.3rem; text-align: center; font-size: 1.1rem;">Retiro Exitoso</h3>
+            <p class="modal-subtitle" style="text-align: center; margin-bottom: 1rem; font-size: 0.78rem;">Tu transacción ha sido procesada. Aquí tienes tu recibo.</p>
+            
+            <!-- EL RECIBO QUE SE VA A EXPORTAR A PDF (Con estilos inline para html2pdf) -->
+            <div id="pdf-receipt-content" style="background: #ffffff; color: #1e293b; border-radius: 12px; padding: 1.1rem; box-shadow: 0 4px 15px rgba(0,0,0,0.12); font-family: 'Montserrat', sans-serif; position: relative; border: 1px solid #e2e8f0; margin-bottom: 1rem;">
+                
+                <!-- Cabecera del PDF -->
+                <div style="border-bottom: 2px solid #10b981; padding-bottom: 0.6rem; margin-bottom: 0.9rem; display: flex; justify-content: space-between; align-items: center;">
+                    <!-- Logo oficial -->
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <img src="imagen.jpeg" alt="Finanzas en Familia" style="height: 45px; width: auto; border-radius: 6px; object-fit: contain;">
+                        <div>
+                            <h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 0.85rem; color: #0f172a; font-weight: 800; line-height: 1.2;">FINANZAS EN FAMILIA</h2>
+                            <span style="font-size: 0.58rem; color: #64748b; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600;">Comprobante de Retiro</span>
+                        </div>
+                    </div>
+                    <!-- Icono circular verde de verificación -->
+                    <div style="width: 26px; height: 26px; background: #d1fae5; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #10b981;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Cuerpo del recibo -->
+                <div style="text-align: center; margin-bottom: 0.9rem; overflow: hidden;">
+                    <span style="font-size: 0.65rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">Monto Retirado</span>
+                    <h1 id="pdf-amount" style="margin: 0.15rem 0; font-family: 'Outfit', sans-serif; font-size: clamp(1rem, 6vw, 1.7rem); color: #ef4444; font-weight: 800; word-break: break-all; overflow-wrap: anywhere; line-height: 1.2; white-space: normal;">$0.00</h1>
+                    <span style="font-size: 0.65rem; background: #fef2f2; color: #ef4444; padding: 0.15rem 0.5rem; border-radius: 50px; font-weight: 700; display: inline-block;">Débito de Ahorro</span>
+                </div>
+                
+                <!-- Detalles de la Transacción -->
+                <div style="display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.72rem; border-top: 1px dashed #e2e8f0; border-bottom: 1px dashed #e2e8f0; padding: 0.65rem 0; margin-bottom: 0.9rem;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: #64748b; font-weight: 500;">ID Transacción:</span>
+                        <span id="pdf-tx-id" style="color: #0f172a; font-weight: 700; font-family: monospace;">#AF-0000000</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: #64748b; font-weight: 500;">Fecha y Hora:</span>
+                        <span id="pdf-date" style="color: #0f172a; font-weight: 600;">--/--/---- --:--</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: #64748b; font-weight: 500;">Titular de Cuenta:</span>
+                        <span id="pdf-client-name" style="color: #0f172a; font-weight: 600;">Cargando...</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: #64748b; font-weight: 500;">Correo Electrónico:</span>
+                        <span id="pdf-client-email" style="color: #0f172a; font-weight: 600;">Cargando...</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: #64748b; font-weight: 500;">Concepto:</span>
+                        <span style="color: #0f172a; font-weight: 600;">Retiro de Efectivo</span>
+                    </div>
+                </div>
+                
+                <!-- Resumen de Saldos -->
+                <div style="background: #f8fafc; border-radius: 10px; padding: 0.55rem 0.8rem; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.72rem; overflow: hidden;">
+                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.2rem; color: #64748b;">
+                        <span style="white-space: nowrap;">Saldo Anterior:</span>
+                        <span id="pdf-prev-balance" style="font-weight: 600; word-break: break-all; overflow-wrap: anywhere; text-align: right; max-width: 100%;">$0.00</span>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.2rem; font-weight: 700; border-top: 1px solid #e2e8f0; padding-top: 0.4rem; font-size: 0.78rem; color: #0f172a;">
+                        <span style="white-space: nowrap;">Saldo Restante:</span>
+                        <span id="pdf-new-balance" style="color: #10b981; word-break: break-all; overflow-wrap: anywhere; text-align: right; max-width: 100%;">$0.00</span>
+                    </div>
+                </div>
+                
+                <!-- Pie del PDF -->
+                <div style="margin-top: 0.8rem; text-align: center; font-size: 0.58rem; color: #94a3b8; font-weight: 500;">
+                    <p style="margin: 0 0 0.15rem 0;">¡Felicidades por mantener tus hábitos de ahorro!</p>
+                    <p style="margin: 0; font-weight: 700; color: #64748b;">Finanzas en Familia Pay &bull; Documento Oficial</p>
+                </div>
+            </div>
+            
+            <!-- Botones de Acción del Modal -->
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn-login" id="btnReceiptClose" style="flex: 1; border: 1px solid var(--border-glass); background: transparent; color: var(--text-secondary);">Cerrar</button>
+                <button class="btn-primary-block" id="btnReceiptDownloadPDF" style="flex: 2; margin-top: 0; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%); color: #070a13; font-weight: 700; border: none; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Descargar PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ASISTENTE FINANCIERO VIRTUAL (CHATBOT FLOTANTE) -->
+    <button class="chatbot-fab" id="chatbotFab" title="Asistente Virtual" aria-label="Asistente Virtual">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="chatbot-badge">1</span>
+    </button>
+
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">🤖</div>
+            <div class="chatbot-header-info">
+                <h4>Fini</h4>
+                <span>Asistente Financiero Familiar</span>
+            </div>
+            <button class="chatbot-close" id="chatbotClose" aria-label="Cerrar Asistente">×</button>
+        </div>
+        
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="chatbot-msg assistant">
+                ¡Hola! Soy <strong>Fini</strong>, tu asistente financiero. Estoy aquí para ayudarte a planificar el ahorro de tu familia. 
+                <br><br>
+                ¿En qué te gustaría profundizar hoy? Puedes seleccionar una de las preguntas comunes o escribirme abajo.
+            </div>
+        </div>
+        
+        <!-- Sugerencias de preguntas rápidas -->
+        <div class="chatbot-suggestions" id="chatbotSuggestions">
+            <button class="chatbot-suggest-btn" data-question="compuesto">📈 ¿Qué es el interés compuesto?</button>
+            <button class="chatbot-suggest-btn" data-question="presupuesto">📊 ¿Cómo funciona la regla 50/30/20?</button>
+            <button class="chatbot-suggest-btn" data-question="emergencia">🏥 ¿Qué es un fondo de emergencia?</button>
+            <button class="chatbot-suggest-btn" data-question="no-alcanza">💸 ¿Cómo ahorro si no me alcanza?</button>
+        </div>
+
+        <form class="chatbot-input-area" id="chatbotForm">
+            <input type="text" placeholder="Escribe tu pregunta aquí..." id="chatbotInput" required autocomplete="off">
+            <button type="submit" class="chatbot-send-btn" aria-label="Enviar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    <!-- Lógica JavaScript -->
+    <script src="app.js?v=2"></script>
+</body>
+</html>
